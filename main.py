@@ -17,6 +17,9 @@ def main() -> None:
     text = LINE
     assert 1 <= len(text) <= 120, "entry must be 1-120 characters"
     assert text.strip(), "entry must not be whitespace-only"
+    # The judge reads one line: no newline inside the line, none trailing it.
+    assert "\n" not in text, "entry must be a single line"
+    assert len(text.encode("utf-8")) <= 120 + 2, "entry bytes stay near the char cap"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(text)
